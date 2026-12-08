@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Email Detector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Phishing Email Detector</h1>
+    <p>CSCI 377 | Computer Algorithms</p>
+</header>
+
+<main>
+    <section class="panel">
+        <span class="tag">MACHINE LEARNING</span>
+
+        <h2>Is your email safe?</h2>
+        <p>Analyze an email using Naive Bayes and keyword detection.</p>
+
+        <textarea id="email" 
+            placeholder="Paste your email subject and content here..."></textarea>
+
+        <button id="analyze" onclick="analyzeEmail()">
+            Analyze Email
+        </button>
+
+        <p id="status" aria-live="polite"></p>
+
+        <div class="results">
+            <div class="result-card">
+                <h3>Naive Bayes</h3>
+                <p id="bayesResult">Awaiting analysis</p>
+                <p id="confidence"></p>
+            </div>
+
+            <div class="result-card">
+                <h3>Keyword Detection</h3>
+                <p id="keywordResult">Awaiting analysis</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Overall Model Performance</h2>
+        <p>Evaluated on 626 test emails</p>
+
+        <div class="results">
+            <div class="result-card">
+                <h3>Naive Bayes Accuracy</h3>
+                <h2 class="metric">93.29%</h2>
+                <p>False-positive rate: 0.64%</p>
+            </div>
+
+            <div class="result-card">
+                <h3>Keyword Accuracy</h3>
+                <h2 class="metric">64.54%</h2>
+                <p>False-positive rate: 4.47%</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Developed by Thiri Htet &amp; Adham Mousa
+    <br>Computer Algorithms Group Project | 2026
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
