@@ -1,107 +1,122 @@
-# PhishingEmailDetection
+# Phishing Email Detection Using Java
 
-Project Overview
+## Project Information
 
-This project aims to detect phishing emails using Multinomial Naive Bayes, a probabilistic machine learning algorithm. The system classifies emails as either phishing or legitimate based on their textual content.
+- **Course:** CSCI 377 – Computer Algorithms
+- **Team Members:** Thiri Htet and Adham Mousa
+- **Language:** Java
+- **Topic:** A Simple Machine Learning Algorithm
 
-We also implement a keyword-based detection method to compare classification accuracy, false positives, and execution time.
+## 1. Project Overview
 
-Course Information
+This project implements a phishing email detection system using the Multinomial Naive Bayes algorithm and compares its performance with a traditional keyword-based detection algorithm.
 
-Course: CSCI 377 – Computer Algorithms
+The system includes a web interface that allows users to enter email content and receive predictions from both algorithms in real time.
 
-Team Members: Adham Mousa and Thiri Htet
+## 2. Technologies Used
 
-Programming Language: Java
+- Java 17
+- Python
+- Pandas and Scikit-learn
+- HTML, CSS and JavaScript
+- Java HTTP Server
+- Git and GitHub
 
-Final Presentation: December 9, 2026
+## 3. Dataset
 
-Algorithms
+The project uses the Nazario and Enron datasets from the Phishing Email Curated Datasets collection.
 
-Multinomial Naive Bayes
+Dataset source: https://doi.org/10.5281/zenodo.8339691
 
-Probabilistic classification
+| Dataset | Emails |
+|---|---:|
+| Total balanced dataset | 3,130 |
+| Training dataset (80%) | 2,504 |
+| Testing dataset (20%) | 626 |
 
-Log-probability calculations
+The dataset was cleaned, balanced and divided using a stratified training and testing split.
 
-Laplace smoothing
+## 4. Algorithms
 
-Expected classification time complexity: O(m)
+### Multinomial Naive Bayes
 
-Keyword-Based Detection
+- Tokenization and text normalization
+- Word frequency calculation
+- Class prior probabilities
+- Laplace smoothing
+- Log-probability calculation
+- Email classification
 
-Detection using predefined suspicious keywords
+### Keyword Detection
 
-Hash-based keyword lookup
+The baseline algorithm checks whether an email contains predefined suspicious keywords: urgent, password and verify.
 
-Worst-case time complexity: O(m)
+## 5. Experimental Results
 
-Here, m represents the number of words in an email.
+| Metric | Naive Bayes | Keyword Detection |
+|---|---:|---:|
+| Accuracy | 93.29% | 64.54% |
+| Correct predictions | 584 | 404 |
+| Incorrect predictions | 42 | 222 |
+| False positives | 2 | 14 |
+| False-positive rate | 0.64% | 4.47% |
 
-Repository Structure
+### Runtime Comparison
 
-Directory
+| Input Size | Naive Bayes | Keyword Detection |
+|---|---:|---:|
+| 100 words | 2.042 µs | 0.628 µs |
+| 1,000 words | 31.815 µs | 6.207 µs |
+| 10,000 words | 177.449 µs | 62.626 µs |
 
-Description
+Both algorithms have O(n) worst-case classification time complexity under expected constant-time hash lookups. Runtime measurements exclude training and tokenization.
 
-src/
+## 6. Website Features
 
-Java source code
+- Interactive email input
+- Real-time email classification
+- Naive Bayes prediction confidence
+- Keyword-based prediction
+- Overall model performance comparison
 
-data/
+## 7. How to Run
 
-Dataset and data preparation
+### Prepare the Dataset
 
-docs/
+Download Enron.csv and Nazario.csv from the dataset source and place them inside the data folder.
 
-Project reports and documentation
+Install the required Python libraries:
 
-results/
+`pip3 install pandas scikit-learn`
 
-Experimental results and performance analysis
+Prepare the training and testing datasets:
 
-web/
+`python3 data/prepare_dataset.py`
 
-Optional web interface
+### Compile the Java Program
 
-How to Run
+`javac src/*.java`
 
-Requirements: Java 17 or later.
+### Run the Evaluation
 
-From the repository's root directory, run:
+`java -cp src PhishingDetector`
 
-cd src
-javac Milestone2Demo.java
-java Milestone2Demo
+### Start the Website
 
-Project Progress
+`java -cp src PhishingServer`
 
-Project proposal
+Open http://localhost:8080 in a web browser.
 
-Initial Naive Bayes implementation
+Run all commands from the project's root directory.
 
-Keyword-based detection implementation
+## 8. Limitations
 
-Initial correctness testing
+- The dataset selection may introduce source-specific bias.
+- The keyword baseline uses only three predefined keywords.
+- The reported accuracy applies to the selected test dataset.
+- Prediction confidence is not a calibrated guarantee of email safety.
+- The application is an educational prototype, not a production email security system.
 
-Initial running-time measurements
+## 9. Conclusion
 
-Dataset preparation
-
-Training and testing with a larger dataset
-
-Accuracy and false-positive evaluation
-
-Final presentation
-
-Additional Feature
-
-A web-based interface using HTML, CSS, and JavaScript is planned as an optional extension. Development will begin only after the core algorithm and dataset evaluation are completed.
-
-Team Contributions
-
-Adham Mousa: Initial Java implementation, classifier development, and timing functions.
-
-Thiri Htet: Project documentation, repository organization, and initial prototype testing.
-
-Further contributions will be updated as the project progresses.
+The experimental results demonstrate that Naive Bayes achieved higher accuracy and a lower false-positive rate than the keyword-based baseline on the selected dataset. Although keyword detection was faster, Naive Bayes provided better classification performance in this experiment.
